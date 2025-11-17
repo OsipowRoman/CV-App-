@@ -1,11 +1,12 @@
 import './App.css'
-import Builder from './components/builder/builder'
+import { DatePicker } from 'antd'
+import { AppLayout } from './components/Layout/AppLayout'
 
 function App() {
 
   return (
     <>
-     <Builder/>
+    <AppLayout/>
     </>
   )
 }
