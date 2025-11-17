@@ -1,6 +1,6 @@
-import React from 'react';
-import { QuestionCircleOutlined } from '@ant-design/icons';
-import { FloatButton } from 'antd';
+import React from 'react'
+import { QuestionCircleOutlined } from '@ant-design/icons'
+import { FloatButton } from 'antd'
 
 const FloatButtons: React.FC = () => (
   <>
@@ -10,6 +10,6 @@ const FloatButtons: React.FC = () => (
       <FloatButton.BackTop visibilityHeight={0} />
     </FloatButton.Group>
   </>
-);
+)
 
-export default FloatButtons;
+export default FloatButtons

@@ -2,10 +2,9 @@ import './App.css'
 import { AppLayout } from './components/Layout/AppLayout'
 
 function App() {
-
   return (
     <>
-    <AppLayout/>
+      <AppLayout />
     </>
   )
 }
