@@ -12,10 +12,6 @@ const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
   console.log('Success:', values)
 }
 
-const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
-  console.log('Failed:', errorInfo)
-}
-
 const ExperienceForm: React.FC = () => (
   <Card type="inner" title="Опыт">
     <Form name="dynamic_form_nest_item" onFinish={onFinish} autoComplete="off">

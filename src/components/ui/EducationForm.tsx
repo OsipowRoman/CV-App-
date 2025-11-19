@@ -12,10 +12,6 @@ const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
   console.log('Success:', values)
 }
 
-const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
-  console.log('Failed:', errorInfo)
-}
-
 const EducationForm: React.FC = () => (
   <Card type="inner" title="Образование">
     <Form name="education" onFinish={onFinish} autoComplete="off">
@@ -74,7 +70,7 @@ const EducationForm: React.FC = () => (
                     },
                   ]}
                 >
-                  <DatePicker placeholder="Дата начала" />
+                  <DatePicker picker="year" placeholder="Дата начала" />
                 </Form.Item>
                 <Form.Item
                   {...restField}
@@ -86,7 +82,7 @@ const EducationForm: React.FC = () => (
                     },
                   ]}
                 >
-                  <DatePicker placeholder="Дата окончания" />
+                  <DatePicker picker="year" placeholder="Дата окончания" />
                 </Form.Item>
                 <MinusCircleOutlined onClick={() => remove(name)} />
               </Space>

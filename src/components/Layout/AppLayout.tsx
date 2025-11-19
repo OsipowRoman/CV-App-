@@ -1,11 +1,14 @@
 import { Layout, Typography } from 'antd'
 import BuilderForm from '../builder/BuilderForm'
 import FloatButtons from '../ui/FloatButtons'
+import { CvPreview } from '../CvPreview/CvPreview'
 
 const { Content } = Layout
 
 const contentStyle: React.CSSProperties = {
   display: 'flex',
+  flexDirection: 'column',
+  gap: '60px',
   justifyContent: 'center',
   alignItems: 'center',
   textAlign: 'center',
@@ -37,6 +40,7 @@ export function AppLayout() {
       <Content style={contentStyle}>
         <FloatButtons />
         <BuilderForm />
+        <CvPreview />
       </Content>
     </Layout>
   )

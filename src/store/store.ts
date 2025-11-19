@@ -4,14 +4,17 @@ interface Personal {
   firstName: string
   surname: string
   patronymic: string
+  title: string
   phoneNumber: number | null
-  age: number
+  email: string
+  age: number | null
+  address: string
   gender: 'Мужской' | 'Женский' | null
   description: string
 }
 
 interface Education {
-  id: number
+  id: string
   institution: string
   studyPlace: string
   faculty: string
@@ -29,39 +32,42 @@ interface Experience {
   endDate: number | null
 }
 
-interface Resume {
+interface ResumeState {
   personal: Personal
   education: Education[]
   experience: Experience[]
-  skills: []
-  addExperience: () => void
 }
 
-export const resumeStore = create<Resume>((set) => ({
+interface ResumeActions {
+  updatePersonal: (data: Partial<Personal>) => void
+}
+
+const initialValues: ResumeState = {
   personal: {
-    firstName: '',
-    surname: '',
-    patronymic: '',
-    phoneNumber: null,
-    age: 0,
-    gender: null,
-    description: '',
+    firstName: 'Роман',
+    surname: 'Осипов',
+    patronymic: 'Владимирович',
+    title: 'Какой то человек',
+    phoneNumber: 89933453456,
+    email: 'testemail',
+    age: 18,
+    address: 'Пушкина дом колотушкина',
+    gender: 'Мужской',
+    description:
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda ea aspernatur ut esse ipsam quaerat beatae, mollitia eos, ducimus molestias fugit aperiam maxime amet natus! Excepturi, expedita quasi architecto fugiat facilis vel iste et, dignissimos ab laboriosam blanditiis! Nostrum voluptatibus maxime perferendis reprehenderit distinctio suscipit quae nulla culpa ipsam quos.',
   },
   education: [],
   experience: [],
-  skills: [],
-  addExperience: () =>
+}
+
+
+export const useResumeStore = create<ResumeState & ResumeActions>()((set) => ({
+  ...initialValues,
+  updatePersonal: (data) =>
     set((state) => ({
-      experience: [
-        ...state.experience,
-        {
-          id: Date.now.toString(),
-          position: '',
-          company: '',
-          cityName: '',
-          startDate: null,
-          endDate: null,
-        },
-      ],
+      personal: {
+        ...state.personal,
+        ...data,
+      },
     })),
 }))
