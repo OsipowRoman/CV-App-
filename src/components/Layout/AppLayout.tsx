@@ -17,6 +17,7 @@ const contentStyle: React.CSSProperties = {
   color: '#fff',
   backgroundColor: 'grey',
   paddingTop: '30px',
+  paddingBottom: '40px',
 }
 
 const layoutStyle: React.CSSProperties = {

@@ -27,6 +27,10 @@ export default defineConfig([
       eqeqeq: 'warn',
       curly: 'warn',
       'no-else-return': 'warn',
+      'no-implicit-coercion': 'warn',
+      'no-unused-vars': 'warn',
+      'no-undef': 'warn',
+      'prefer-const': 'warn',
     },
     languageOptions: {
       ecmaVersion: 2020,

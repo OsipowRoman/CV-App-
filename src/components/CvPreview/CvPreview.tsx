@@ -1,18 +1,17 @@
-import { Card, Flex, Layout } from 'antd'
+import { Layout } from 'antd'
 import { useResumeStore } from '../../store/store'
 import CvHeader from '../ui/CvHeader'
 import CvSider from '../ui/CvSider'
 import CvContent from '../ui/CvContent'
 
-const { Header, Footer, Sider, Content } = Layout
-
-const style: React.CSSProperties = {
-  width: '80%',
-}
+const { Header, Sider, Content } = Layout
 
 const layoutStyle = {
-  overflow: 'hidden',
-  width: '80%',
+  width: '794px',
+  minHeight: '1123px',
+  background: 'white',
+  margin: '0 auto',
+  boxShadow: '0 0 10px rgba(0,0,0,0.1)',
 }
 
 const headerStyle: React.CSSProperties = {
@@ -58,10 +57,16 @@ export function CvPreview() {
             address={personal.address}
             phoneNumber={personal.phoneNumber}
             email={personal.email}
+            age={personal.age}
+            gender={personal.gender}
           />
         </Sider>
         <Content style={contentStyle}>
-          <CvContent description={personal.description} />
+          <CvContent
+            description={personal.description}
+            education={education}
+            experience={experience}
+          />
         </Content>
       </Layout>
     </Layout>

@@ -95,8 +95,8 @@ const PersonalForm: React.FC = () => {
                     'Неправильно набран возраст, попробуйте цифры',
                   )
                 }
-                if (numValue < 0 || numValue > 120) {
-                  return Promise.reject('Возраст должен быть от 0 до 120')
+                if (numValue < 16 || numValue > 120) {
+                  return Promise.reject('Возраст должен быть от 16 до 120')
                 }
                 return Promise.resolve()
               },
@@ -122,8 +122,8 @@ const PersonalForm: React.FC = () => {
             allowClear
             placeholder="Выберите пол"
             options={[
-              { label: 'Мужской', value: 'male' },
-              { label: 'Женский', value: 'female' },
+              { label: 'Мужской', value: 'Мужской' },
+              { label: 'Женский', value: 'Женский' },
             ]}
           />
         </Form.Item>
