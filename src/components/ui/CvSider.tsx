@@ -1,8 +1,10 @@
-import { Divider, Flex, Typography } from 'antd'
+import { Divider, Flex, Image, Typography } from 'antd'
 import CvSiderText from './CvSiderText'
 import { endingsYears } from '../../utils/endingYear'
+import { useEffect, useState } from 'react'
 
 interface Iprops {
+  photo: string | File
   address: string
   phoneNumber: number | null
   email: string
@@ -14,12 +16,32 @@ const style: React.CSSProperties = {
   height: '100%',
   flexDirection: 'column',
   background: '#ddd',
-  padding: '30px',
+  padding: '20px',
+  paddingBottom: '0px',
   paddingTop: '0px',
   textAlign: 'left',
 }
 
 const CvSider: React.FC<Iprops> = (props) => {
+  const [image, setImage] = useState<string>('')
+
+  useEffect(() => {
+    let objectUrl = ''
+
+    if (props.photo instanceof File) {
+      objectUrl = URL.createObjectURL(props.photo)
+      setImage(objectUrl)
+    } else {
+      setImage(props.photo)
+    }
+
+    return () => {
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl)
+      }
+    }
+  }, [props.photo])
+
   const fields: {
     key: keyof Iprops
     label: string
@@ -35,14 +57,34 @@ const CvSider: React.FC<Iprops> = (props) => {
     {
       key: 'age',
       label: 'Возраст',
-      value: props.age?.toString() + ' ' + endingsYears(props.age || 0) || '',
+      value:
+        props.age === null
+          ? ''
+          : props.age?.toString() + ' ' + endingsYears(props.age || 0),
     },
     { key: 'gender', label: 'Пол', value: props.gender || '' },
   ]
 
   return (
     <Flex style={style}>
-      <Typography.Title level={4}>Персональные данные</Typography.Title>
+      {image && (
+        <div style={{ marginBottom: 20, textAlign: 'center' }}>
+          <Image
+            src={image}
+            alt="Фото пользователя"
+            style={{
+              width: 150,
+              height: 150,
+              objectFit: 'cover',
+              margin: '0 auto',
+              marginTop: '20px',
+            }}
+          />
+        </div>
+      )}
+      <Typography.Title style={{ marginTop: '0px' }} level={4}>
+        Персональные данные
+      </Typography.Title>
       <Divider style={{ margin: 0 }} />
 
       <section style={{ textAlign: 'left' }}>

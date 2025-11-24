@@ -7,11 +7,9 @@ import CvContent from '../ui/CvContent'
 const { Header, Sider, Content } = Layout
 
 const layoutStyle = {
-  width: '794px',
-  minHeight: '1123px',
+  width: '793px',
+  minHeight: '1122px',
   background: 'white',
-  margin: '0 auto',
-  boxShadow: '0 0 10px rgba(0,0,0,0.1)',
 }
 
 const headerStyle: React.CSSProperties = {
@@ -52,8 +50,9 @@ export function CvPreview() {
         />
       </Header>
       <Layout>
-        <Sider width="25%" style={siderStyle}>
+        <Sider style={siderStyle}>
           <CvSider
+            photo={personal.photo}
             address={personal.address}
             phoneNumber={personal.phoneNumber}
             email={personal.email}

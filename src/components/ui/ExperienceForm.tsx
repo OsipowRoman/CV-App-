@@ -149,6 +149,25 @@ const ExperienceForm: React.FC = () => {
                         required: true,
                         message: 'Missing first ',
                       },
+                      ({ getFieldValue }) => ({
+                        validator(_, value: Dayjs) {
+                          const startDate = getFieldValue([
+                            'Education',
+                            name,
+                            'startDate',
+                          ])
+                          if (
+                            !value ||
+                            !startDate ||
+                            value.year() >= startDate.year()
+                          ) {
+                            return Promise.resolve()
+                          }
+                          return Promise.reject(
+                            'Дата окончания не может быть раньше начала!',
+                          )
+                        },
+                      }),
                     ]}
                   >
                     <DatePicker

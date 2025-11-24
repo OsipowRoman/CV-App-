@@ -1,45 +1,67 @@
-import type { FormProps } from 'antd'
-import { Card, Form, Input, Select } from 'antd'
+import { Button, Card, Form, Input, message, Select, Upload } from 'antd'
 import TextArea from 'antd/es/input/TextArea'
 import { useResumeStore } from '../../store/store'
+import { UploadOutlined } from '@ant-design/icons'
+import { useEffect } from 'react'
 
 type FieldType = {
+  photo?: string | File
   firstName?: string
   surname?: string
   patronymic?: string
   title: string
-  phoneNumber: number
+  phoneNumber: number | null
   email: string
-  age?: number
+  age?: number | null
   address?: string
   gender?: 'Мужской' | 'Женский' | null
   description?: string
 }
 
 const PersonalForm: React.FC = () => {
+  const { personal } = useResumeStore()
+  const [form] = Form.useForm<FieldType>()
   const updatePersonal = useResumeStore((state) => state.updatePersonal)
 
-  const onValuesChange: FormProps<FieldType>['onValuesChange'] = (values) => {
-    updatePersonal(values)
+  useEffect(() => {
+    form.setFieldsValue({
+      ...personal,
+    })
+  }, [personal])
+
+  const handeleSave = async () => {
+    const value = await form.validateFields()
+    updatePersonal(value)
+  }
+
+  const beforeUpload = (file: File) => {
+    const isImage = file.type.startsWith('image/')
+    if (!isImage) {
+      message.error('Можно загружать только изображения!')
+    }
+
+    updatePersonal({ photo: file })
+    return false
   }
 
   return (
-    <Card type="inner" title="Личные данные" style={{ width: '100%' }}>
+    <Card
+      type="inner"
+      title="Личные данные"
+      style={{ width: '100%' }}
+      extra={
+        <Button onClick={handeleSave} type="primary">
+          Сохранить
+        </Button>
+      }
+    >
       <Form
+        form={form}
         name="personal"
         labelCol={{ span: 4 }}
         wrapperCol={{ span: 16 }}
-        initialValues={{ remember: true }}
-        onValuesChange={onValuesChange}
         autoComplete="off"
       >
-        <Form.Item<FieldType>
-          name="firstName"
-          rules={[{ required: true, message: 'Пожалуйста введите имя' }]}
-        >
-          <Input placeholder="Имя" />
-        </Form.Item>
-
         <Form.Item<FieldType>
           name="surname"
           rules={[{ required: true, message: 'Пожалуйста введите фамилию' }]}
@@ -48,10 +70,32 @@ const PersonalForm: React.FC = () => {
         </Form.Item>
 
         <Form.Item<FieldType>
+          name="firstName"
+          rules={[{ required: true, message: 'Пожалуйста введите имя' }]}
+        >
+          <Input placeholder="Имя" />
+        </Form.Item>
+
+        <Form.Item<FieldType>
           name="patronymic"
           rules={[{ required: true, message: 'Пожалуйста введите отчество!' }]}
         >
           <Input placeholder="Отчество" />
+        </Form.Item>
+
+        <Form.Item<FieldType>
+          name="photo"
+          valuePropName="file"
+          getValueFromEvent={(e) => e.file}
+        >
+          <Upload
+            maxCount={1}
+            name="photo"
+            beforeUpload={beforeUpload}
+            accept="image/*"
+          >
+            <Button icon={<UploadOutlined />}>Загрузить фотографию</Button>
+          </Upload>
         </Form.Item>
 
         <Form.Item<FieldType>
@@ -70,7 +114,7 @@ const PersonalForm: React.FC = () => {
             },
           ]}
         >
-          <Input placeholder="Номер телефона" />
+          <Input placeholder="Номер телефона" type="tel" />
         </Form.Item>
 
         <Form.Item<FieldType> name="email">

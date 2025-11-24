@@ -1,7 +1,9 @@
+import { useRef } from 'react'
 import { Layout, Typography } from 'antd'
 import BuilderForm from '../builder/BuilderForm'
 import FloatButtons from '../ui/FloatButtons'
 import { CvPreview } from '../CvPreview/CvPreview'
+import { useReactToPrint } from 'react-to-print'
 
 const { Content } = Layout
 
@@ -28,9 +30,12 @@ const headerStyle: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+  height: 'auto',
 }
 
 export function AppLayout() {
+  const contentRef = useRef<HTMLDivElement>(null)
+  const reactToPrintFn = useReactToPrint({ contentRef })
   return (
     <Layout style={layoutStyle}>
       <Layout.Header style={headerStyle}>
@@ -39,9 +44,11 @@ export function AppLayout() {
         </Typography.Title>
       </Layout.Header>
       <Content style={contentStyle}>
-        <FloatButtons />
+        <FloatButtons reactToPrintFn={reactToPrintFn} />
         <BuilderForm />
-        <CvPreview />
+        <div ref={contentRef}>
+          <CvPreview />
+        </div>
       </Content>
     </Layout>
   )

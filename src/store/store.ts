@@ -1,6 +1,8 @@
 import { create } from 'zustand'
+import photo from '../assets/i.webp'
 
 interface Personal {
+  photo: string | File
   firstName: string
   surname: string
   patronymic: string
@@ -50,6 +52,7 @@ interface ResumeActions {
 
 const initialValues: ResumeState = {
   personal: {
+    photo: '',
     firstName: '',
     surname: '',
     patronymic: '',
@@ -106,9 +109,10 @@ export const useResumeStore = create<ResumeState & ResumeActions>()((set) => ({
   addPreviewData: () => {
     set(() => ({
       personal: {
-        firstName: 'Роман',
-        surname: 'Осипов',
-        patronymic: 'Владимирович',
+        photo: photo,
+        firstName: 'Иван',
+        surname: 'Иванов',
+        patronymic: 'Иванович',
         title: 'Какой то человек',
         phoneNumber: 89933453456,
         email: 'testemail',
