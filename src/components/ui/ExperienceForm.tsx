@@ -195,9 +195,6 @@ const ExperienceForm: React.FC = () => {
             </>
           )}
         </Form.List>
-        <Button type="primary" htmlType="submit">
-          Подтвердить
-        </Button>
       </Form>
     </Card>
   )
